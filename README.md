@@ -1,6 +1,7 @@
 <h1 align="center">DockLatch</h1>
 
 <p align="center">
+  <a href="https://github.com/ademyigit/DockLatch/releases/latest"><img src="https://img.shields.io/github/v/release/ademyigit/DockLatch?label=Download&color=0A84FF" alt="Download Latest Release" /></a>
   <a href="https://www.apple.com/macos/"><img src="https://img.shields.io/badge/macOS-14%2B%20(verified%20on%2027.0.1)-blue.svg" alt="macOS" /></a>
   <a href="https://swift.org/"><img src="https://img.shields.io/badge/Swift-6.0%2B-orange.svg" alt="Swift" /></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/Privacy-Zero%20Telemetry%20%7C%20Zero%20Keylogging-brightgreen.svg" alt="Privacy" /></a>
@@ -52,6 +53,21 @@ See [SECURITY.md](SECURITY.md) for the full security design and vulnerability re
 - **macOS "Displays have separate Spaces"** enabled (*System Settings → Desktop & Dock → Mission Control*)
 
 > **macOS 27 Note:** In macOS 27, Apple lists Accessibility permissions under **System Settings → Privacy & Security → Device Control and Data Access**.
+
+---
+
+## Installation
+
+### Download Pre-Built App (Recommended)
+
+1. Download the latest `DockLatch-v*.zip` from [**GitHub Releases**](https://github.com/ademyigit/DockLatch/releases/latest).
+2. Unzip and move **`DockLatch.app`** into your **`/Applications`** folder.
+3. Launch **DockLatch** and grant **Accessibility** (*Device Control and Data Access* on macOS 27+) permission when prompted.
+
+> **First-Launch Gatekeeper Note:** Because open-source release builds are ad-hoc signed rather than notarized with a paid Apple Developer ID, macOS may show *"Apple could not verify DockLatch"*. To allow it, either click **Open Anyway** in *System Settings → Privacy & Security*, or run:
+> ```bash
+> xattr -cr /Applications/DockLatch.app
+> ```
 
 ---
 
