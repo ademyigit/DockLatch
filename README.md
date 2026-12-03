@@ -1,0 +1,123 @@
+<h1 align="center">DockLatch</h1>
+
+<p align="center">
+  <a href="https://www.apple.com/macos/"><img src="https://img.shields.io/badge/macOS-14%2B%20(verified%20on%2027.0.1)-blue.svg" alt="macOS" /></a>
+  <a href="https://swift.org/"><img src="https://img.shields.io/badge/Swift-6.0%2B-orange.svg" alt="Swift" /></a>
+  <a href="SECURITY.md"><img src="https://img.shields.io/badge/Privacy-Zero%20Telemetry%20%7C%20Zero%20Keylogging-brightgreen.svg" alt="Privacy" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT" /></a>
+</p>
+
+<p align="center">
+  <img src="Assets/Hero.png" alt="DockLatch — Your Dock. Your Display." width="100%" />
+</p>
+
+**DockLatch** is a lightweight, privacy-first, open-source macOS menu bar utility written in native Swift & SwiftUI that latches the macOS Dock to **any display of your choice** and stops it from accidentally jumping to other monitors.
+
+---
+
+## Features
+
+<p align="center">
+  <img src="Assets/Features.png" alt="DockLatch feature overview: one-click display locking, hybrid protection, temporary bypass and global shortcut, and privacy-first design" width="100%" />
+</p>
+
+- **Lock to Any Display:** Pin the Dock to your built-in display or any external monitor with a single click—complete with an interactive visual display layout map.
+- **Dual-Layer Hybrid Protection:**
+  - **Preventive Edge Guard (`CGEventTap`):** Intercepts outward edge-push gestures on the exposed Dock edge (configurable **1.0–5.0 pt** buffer) of non-locked displays without blocking bottom-edge buttons, status bars, or cursor movement between vertically stacked monitors.
+  - **Reactive Auto-Recovery (`AXObserver` + `NSScreen.visibleFrame`):** Automatically returns the Dock to your chosen display after sleep/wake, monitor reconnects, or Space changes—even when Dock Auto-Hide is enabled—and never interrupts an active drag-and-drop.
+- **Per-Setup Monitor Profiles:** Automatically remembers your preferred locked monitor per multi-monitor arrangement (e.g., Home 2-monitor setup vs Office 3-monitor setup) using CoreGraphics UUID fingerprinting.
+- **Customizable Temporary Bypass Key:** Hold your preferred modifier key (`⌥ Option`, `⌃ Control`, `⇧ Shift`, `⌘ Command`, or `Off`) to intentionally pull the Dock to another display anytime.
+- **Zero-Keylogging Global Hotkey (`⌃⌥L`):** Toggle the Dock lock on/off from anywhere using Carbon `RegisterEventHotKey` without observing arbitrary keystrokes.
+- **Bilingual UI (EN / TR):** Follows your macOS language automatically, or switch between **English** and **Turkish** anytime.
+- **All Dock Orientations:** Supports Bottom, Left, and Right Dock positions.
+- **No Xcode Required:** Pure Swift Package Manager project with a one-command `.app` bundle builder.
+
+---
+
+## Privacy & Security
+
+DockLatch is intentionally small, auditable, and privacy-first:
+- **No keylogging** (pointer-movement `CGEventTap` only; never listens to `keyDown`/`keyUp`).
+- **No network calls, no analytics, no telemetry.**
+- **No screen recording, clipboard, or window content inspection.**
+
+See [SECURITY.md](SECURITY.md) for the full security design and vulnerability reporting policy.
+
+---
+
+## Requirements
+
+- **macOS 14.0+** (verified on **macOS 27.0.1** Apple Silicon / Swift 6.4)
+- **Accessibility / Device Control & Data Access Permission**
+- **macOS "Displays have separate Spaces"** enabled (*System Settings → Desktop & Dock → Mission Control*)
+
+> **macOS 27 Note:** In macOS 27, Apple lists Accessibility permissions under **System Settings → Privacy & Security → Device Control and Data Access**.
+
+---
+
+## Build from Source
+
+Xcode is **not** required—macOS Command Line Tools (`xcode-select --install`) are enough.
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/ademyigit/DockLatch.git
+cd DockLatch
+
+# 2. Run unit tests (with Xcode)
+swift test
+
+# Or with Command Line Tools only (no Xcode required)
+swift test --disable-xctest -Xswiftc -plugin-path -Xswiftc /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing
+
+# 3. Build the standalone app bundle -> dist/DockLatch.app
+./scripts/build-app.sh
+
+# 4. Launch directly from dist/
+open dist/DockLatch.app
+
+# 5. (Optional) Install to /Applications (recommended for Launch at Login)
+./scripts/build-app.sh --install
+```
+
+### Code Signing & Hardened Runtime
+By default, `scripts/build-app.sh` uses ad-hoc signing (`codesign --sign -`). When signing with a Developer ID certificate, the script automatically enables Apple **Hardened Runtime** (`--options runtime --timestamp`):
+
+```bash
+SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)" ./scripts/build-app.sh
+```
+
+---
+
+## Architecture
+
+```text
+DockLatch/
+├── Package.swift
+├── Assets/                           # App icon and README showcase visuals
+├── Sources/
+│   ├── DockLatchCore/                # Pure, 100% unit-testable Swift core
+│   │   ├── Models/                   # DisplayIdentifier, SetupFingerprint, LockSettings
+│   │   ├── Geometry/                 # Exposed-edge subtraction & relocation point math
+│   │   └── Engine/                   # Allocation-free EdgeGuardEngine decision logic
+│   └── DockLatchApp/                 # macOS MenuBarExtra SwiftUI app
+│       ├── Localization/             # Built-in EN / TR localization
+│       ├── Services/                 # CGEventTap, AXObserver, DockRelocator, GlobalHotKey, SMAppService
+│       └── UI/                       # Interactive display arrangement map & popover
+├── Tests/DockLatchCoreTests/         # Swift Testing suite for geometry, clamping & profiles
+├── scripts/
+│   ├── generate-icon.swift           # CoreGraphics + ImageIO AppIcon.icns generator
+│   └── build-app.sh                  # Release build, .app bundler & code signing script
+├── SECURITY.md                       # Privacy guarantees & vulnerability reporting
+└── CONTRIBUTING.md
+```
+
+---
+
+## Contributing
+
+Contributions, bug reports, and feature ideas are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a Pull Request.
+
+## License
+
+Released under the [MIT License](LICENSE).

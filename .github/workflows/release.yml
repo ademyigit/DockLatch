@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Run unit tests
+        run: swift test
+
+      - name: Build release app bundle
+        env:
+          APP_VERSION: ${{ github.ref_name }}
+        run: |
+          CLEAN_VERSION="${APP_VERSION#v}"
+          APP_VERSION="$CLEAN_VERSION" ./scripts/build-app.sh
+
+      - name: Package zip archive and SHA-256 checksum
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          ARCHIVE="DockLatch-${TAG}-macos.zip"
+          ditto -c -k --sequesterRsrc --keepParent dist/DockLatch.app "dist/${ARCHIVE}"
+          (cd dist && shasum -a 256 "${ARCHIVE}" > SHA256SUMS.txt)
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          gh release create "$TAG" \
+            "dist/DockLatch-${TAG}-macos.zip" \
+            "dist/SHA256SUMS.txt" \
+            --title "DockLatch ${TAG}" \
+            --generate-notes

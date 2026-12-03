@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Show Swift version
+        run: swift --version
+
+      - name: Run unit tests
+        run: swift test --enable-code-coverage
+
+      - name: Build release app bundle
+        run: ./scripts/build-app.sh
+
+      - name: Verify app bundle code signature
+        run: codesign --verify --deep --strict dist/DockLatch.app
