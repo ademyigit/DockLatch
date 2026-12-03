@@ -64,10 +64,26 @@ See [SECURITY.md](SECURITY.md) for the full security design and vulnerability re
 2. Unzip and move **`DockLatch.app`** into your **`/Applications`** folder.
 3. Launch **DockLatch** and grant **Accessibility** (*Device Control and Data Access* on macOS 27+) permission when prompted.
 
-> **First-Launch Gatekeeper Note:** Because open-source release builds are ad-hoc signed rather than notarized with a paid Apple Developer ID, macOS may show *"Apple could not verify DockLatch"*. To allow it, either click **Open Anyway** in *System Settings → Privacy & Security*, or run:
-> ```bash
-> xattr -cr /Applications/DockLatch.app
-> ```
+> [!NOTE]
+> **Seeing `"DockLatch" Not Opened` / *"Apple could not verify DockLatch is free of malware"*?**
+>
+> This is macOS Gatekeeper's standard warning for free, open-source apps that are not notarized with a paid ($99/year) Apple Developer account. Every release ZIP is built transparently by [GitHub Actions](.github/workflows/release.yml) directly from this repository's source code and published with a `SHA256SUMS.txt` checksum.
+>
+> **How to open it (choose either method):**
+>
+> - **Option 1 — System Settings (No Terminal):**
+>   1. Click **Done** (*Bitti*) on the warning dialog (do **not** click *Move to Trash*).
+>   2. Open **System Settings → Privacy & Security** (*Sistem Ayarları → Gizlilik ve Güvenlik*).
+>   3. Scroll down to the **Security** section — you will see *"DockLatch was blocked to protect your Mac"*.
+>   4. Click **Open Anyway** (*Yine de Aç*), authenticate, and click **Open**.
+>
+> - **Option 2 — Terminal (1 command):**
+>   ```bash
+>   xattr -cr /Applications/DockLatch.app
+>   open /Applications/DockLatch.app
+>   ```
+>
+> - **Option 3 — Build it yourself:** Follow [Build from Source](#build-from-source) below to compile directly on your Mac in one command.
 
 ---
 
