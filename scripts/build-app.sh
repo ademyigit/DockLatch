@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 APP_NAME="DockLatch"
 BUNDLE_ID="${BUNDLE_ID:-io.github.docklatch}"
-APP_VERSION="${APP_VERSION:-1.0.0}"
+APP_VERSION="${APP_VERSION:-1.1.0}"
 SIGN_IDENTITY="${SIGN_IDENTITY:--}"
 INSTALL_TO_APPLICATIONS=false
 
@@ -79,7 +79,7 @@ cat > "$BUNDLE_DIR/Contents/Info.plist" <<EOF
     <key>CFBundleShortVersionString</key>
     <string>$APP_VERSION</string>
     <key>CFBundleVersion</key>
-    <string>1</string>
+    <string>2</string>
     <key>LSMinimumSystemVersion</key>
     <string>14.0</string>
     <key>LSUIElement</key>

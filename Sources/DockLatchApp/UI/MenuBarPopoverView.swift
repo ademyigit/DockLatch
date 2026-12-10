@@ -319,7 +319,7 @@ struct MenuBarPopoverView: View {
 
     private var footerSection: some View {
         HStack {
-            Text("v1.0.0")
+            Text("v1.1.0")
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
             Spacer()

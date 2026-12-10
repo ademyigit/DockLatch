@@ -22,7 +22,7 @@ swift test --disable-xctest -Xswiftc -plugin-path -Xswiftc /Library/Developer/Co
 - **`Sources/DockLatchCore`**: Keep all coordinate math, display fingerprinting, edge-guard decisions, and pure state models free of AppKit UI or TCC permission dependencies so everything remains 100% unit-testable.
 - **`Sources/DockLatchApp`**: Contains macOS system integrations (`CGEventTap`, `AXObserver`, `NSScreen`, `SMAppService`, Carbon `RegisterEventHotKey`) and the SwiftUI `MenuBarExtra` interface.
 - **Privacy Guarantee**: Never add network calls, telemetry, or keyboard `CGEventTap` masks (`keyDown`/`keyUp`). See [SECURITY.md](SECURITY.md).
-- **Localization**: Add both English (`en`) and Turkish (`tr`) strings for any new user-facing copy in `Sources/DockLatchApp/Localization/AppStrings.swift`.
+- **Localization**: Add English (`en`), Turkish (`tr`), and Simplified Chinese (`zh-Hans`) strings for any new user-facing copy in `Sources/DockLatchApp/Localization/AppStrings.swift`.
 - **Swift 6 Concurrency**: Maintain strict `Sendable` / `@MainActor` safety and avoid blocking the `CGEventTap` callback thread.
 
 ## Pull Requests
