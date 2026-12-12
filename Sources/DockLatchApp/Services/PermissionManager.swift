@@ -46,6 +46,11 @@ final class PermissionManager {
             isTrusted = trusted
             onTrustChange(trusted)
         }
+        // On macOS 27+, the system prompt may be suppressed; open System Settings directly
+        // so clicking "Request Access" always leads the user to the right toggle.
+        if !trusted {
+            openAccessibilitySettings()
+        }
     }
 
     func openAccessibilitySettings() {

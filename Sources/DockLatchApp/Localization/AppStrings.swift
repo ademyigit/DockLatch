@@ -93,6 +93,26 @@ struct AppStrings: Sendable {
         localized(en: "Open Settings", tr: "Sistem Ayarlarını Aç", zh: "打开系统设置")
     }
 
+    var retryButton: String {
+        localized(en: "Retry", tr: "Tekrar Dene", zh: "重试")
+    }
+
+    var eventTapBlockedTitle: String {
+        localized(
+            en: "Edge Guard Could Not Start",
+            tr: "Kenar Koruyucu Başlatılamadı",
+            zh: "无法启动边缘保护"
+        )
+    }
+
+    var eventTapBlockedBody: String {
+        localized(
+            en: "macOS blocked the pointer Event Tap. Make sure standard Device Control / Accessibility permission is granted for DockLatch (not restricted to a single target app like Dock.app).",
+            tr: "macOS fare Event Tap erişimini engelledi. DockLatch için tek bir uygulamaya (örn. yalnızca Dock.app) kısıtlanmamış standart Aygıt Denetimi / Erişilebilirlik izninin açık olduğundan emin olun.",
+            zh: "macOS 阻止了指针 Event Tap。请确保已为 DockLatch 授予标准的 设备控制 / 辅助功能 权限（不要仅限制为 Dock.app 等单个目标应用）。"
+        )
+    }
+
     var separateSpacesWarningTitle: String {
         localized(
             en: "\"Displays have separate Spaces\" is off",

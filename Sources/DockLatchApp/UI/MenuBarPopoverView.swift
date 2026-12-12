@@ -12,6 +12,8 @@ struct MenuBarPopoverView: View {
 
             if !controller.isAccessibilityTrusted {
                 permissionBanner
+            } else if controller.isEventTapBlocked {
+                eventTapBlockedBanner
             }
 
             if !controller.displaysHaveSeparateSpaces {
@@ -108,6 +110,46 @@ struct MenuBarPopoverView: View {
 
                 Button(strings.openSettingsButton) {
                     controller.openAccessibilitySettings()
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+            }
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(Color.orange.opacity(0.12))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .stroke(Color.orange.opacity(0.35), lineWidth: 1)
+        )
+    }
+
+    private var eventTapBlockedBanner: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 6) {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.orange)
+                Text(strings.eventTapBlockedTitle)
+                    .font(.subheadline.weight(.semibold))
+            }
+
+            Text(strings.eventTapBlockedBody)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            HStack(spacing: 8) {
+                Button(strings.openSettingsButton) {
+                    controller.openAccessibilitySettings()
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.small)
+
+                Button(strings.retryButton) {
+                    controller.retryEventTap()
                 }
                 .buttonStyle(.bordered)
                 .controlSize(.small)
@@ -319,7 +361,7 @@ struct MenuBarPopoverView: View {
 
     private var footerSection: some View {
         HStack {
-            Text("v1.1.0")
+            Text("v1.1.1")
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
             Spacer()

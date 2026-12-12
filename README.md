@@ -52,7 +52,7 @@ See [SECURITY.md](SECURITY.md) for the full security design and vulnerability re
 - **Accessibility / Device Control & Data Access Permission**
 - **macOS "Displays have separate Spaces"** enabled (*System Settings → Desktop & Dock → Mission Control*)
 
-> **macOS 27 Note:** In macOS 27, Apple lists Accessibility permissions under **System Settings → Privacy & Security → Device Control and Data Access**.
+> **macOS 27 Note:** In macOS 27, Apple lists Accessibility permissions under **System Settings → Privacy & Security → Device Control and Data Access**. Grant standard permission for **DockLatch** itself rather than scoping it to a single target app (like `Dock.app`), as macOS blocks `CGEventTap` under per-app overrides.
 
 ---
 

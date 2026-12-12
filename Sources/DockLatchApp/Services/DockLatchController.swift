@@ -124,8 +124,12 @@ final class DockLatchController {
         ) == nil
     }
 
+    var isEventTapBlocked: Bool {
+        isEnabled && isAccessibilityTrusted && lockMode == .hybrid && displays.count > 1 && !isEventTapRunning
+    }
+
     var menuBarSymbolName: String {
-        if !isAccessibilityTrusted {
+        if !isAccessibilityTrusted || isEventTapBlocked {
             return "exclamationmark.triangle.fill"
         }
         let preferred = isEnabled ? "lock.display" : "lock.open.display"
@@ -300,6 +304,11 @@ final class DockLatchController {
 
     func openAccessibilitySettings() {
         permissionManager.openAccessibilitySettings()
+    }
+
+    func retryEventTap() {
+        permissionManager.refresh()
+        syncEngineAndGuard()
     }
 
     func setLaunchAtLogin(_ enabled: Bool) {
