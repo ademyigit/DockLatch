@@ -17,6 +17,9 @@ struct DockLatchApp: App {
             MenuBarPopoverView(controller: controller)
                 .onAppear {
                     controller.refreshLoginItemStatus()
+                    if controller.isEventTapBlocked || !controller.isAccessibilityTrusted {
+                        controller.retryEventTap()
+                    }
                 }
         } label: {
             Image(systemName: controller.menuBarSymbolName)

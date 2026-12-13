@@ -302,8 +302,19 @@ final class DockLatchController {
         permissionManager.requestAccessibilityPrompt()
     }
 
+    var appVersionLabel: String {
+        let shortVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.1.2"
+        return "v\(shortVersion)"
+    }
+
     func openAccessibilitySettings() {
         permissionManager.openAccessibilitySettings()
+    }
+
+    func openReleasesPage() {
+        if let url = URL(string: "https://github.com/ademyigit/DockLatch/releases/latest") {
+            NSWorkspace.shared.open(url)
+        }
     }
 
     func retryEventTap() {

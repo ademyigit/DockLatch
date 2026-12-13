@@ -79,9 +79,9 @@ struct AppStrings: Sendable {
 
     var permissionBody: String {
         localized(
-            en: "To stop the Dock from moving, enable DockLatch in System Settings → Privacy & Security → Device Control and Data Access (or Accessibility).",
-            tr: "Dock'un kaymasını engellemek için Sistem Ayarları → Gizlilik ve Güvenlik → Aygıt Denetimi ve Veri Erişimi (veya Erişilebilirlik) altından DockLatch'e izin verin.",
-            zh: "为防止 Dock 跑到其他屏幕，请在 系统设置 → 隐私与安全性 → 设备控制与数据访问（或 辅助功能）中允许 DockLatch。"
+            en: "To stop the Dock from moving, enable DockLatch in System Settings → Privacy & Security → Device Control and Data Access (or Accessibility). On macOS 27+, allow all required items and click \"Allow System & App Protection Override\" — DockLatch still never accesses photos, files, or other apps.",
+            tr: "Dock'un kaymasını engellemek için Sistem Ayarları → Gizlilik ve Güvenlik → Aygıt Denetimi ve Veri Erişimi (veya Erişilebilirlik) altından DockLatch'e izin verin. macOS 27+'ta gerekli maddeleri onaylayıp \"Allow System & App Protection Override\" seçilmelidir — DockLatch fotoğraf, dosya veya diğer uygulamalara asla erişmez.",
+            zh: "为防止 Dock 跑到其他屏幕，请在 系统设置 → 隐私与安全性 → 设备控制与数据访问（或 辅助功能）中允许 DockLatch。在 macOS 27+ 上需要勾选所需选项并点击“允许系统和应用保护覆盖”——DockLatch 仍绝不会访问您的照片、文件或其他应用。"
         )
     }
 
@@ -107,9 +107,9 @@ struct AppStrings: Sendable {
 
     var eventTapBlockedBody: String {
         localized(
-            en: "macOS blocked the pointer Event Tap. Make sure standard Device Control / Accessibility permission is granted for DockLatch (not restricted to a single target app like Dock.app).",
-            tr: "macOS fare Event Tap erişimini engelledi. DockLatch için tek bir uygulamaya (örn. yalnızca Dock.app) kısıtlanmamış standart Aygıt Denetimi / Erişilebilirlik izninin açık olduğundan emin olun.",
-            zh: "macOS 阻止了指针 Event Tap。请确保已为 DockLatch 授予标准的 设备控制 / 辅助功能 权限（不要仅限制为 Dock.app 等单个目标应用）。"
+            en: "macOS blocked the pointer Event Tap. In System Settings → Privacy & Security → Device Control and Data Access, allow all required items and click \"Allow System & App Protection Override\" (scoping only to Dock.app blocks CGEventTap).",
+            tr: "macOS fare Event Tap erişimini engelledi. Sistem Ayarları → Gizlilik ve Güvenlik → Aygıt Denetimi ve Veri Erişimi altında gerekli maddeleri onaylayıp \"Allow System & App Protection Override\" seçin (yalnızca Dock.app ile sınırlamak CGEventTap'i engeller).",
+            zh: "macOS 阻止了指针 Event Tap。请在 系统设置 → 隐私与安全性 → 设备控制与数据访问 中勾选所需项并点击“允许系统和应用保护覆盖”（仅限 Dock.app 会阻止 CGEventTap）。"
         )
     }
 
@@ -256,6 +256,18 @@ struct AppStrings: Sendable {
             en: "Approval needed in System Settings",
             tr: "Sistem Ayarları'nda onay gerekli",
             zh: "需要在系统设置中批准"
+        )
+    }
+
+    var checkForUpdatesButton: String {
+        localized(en: "Check for Updates", tr: "Güncellemeler", zh: "检查更新")
+    }
+
+    var checkForUpdatesTooltip: String {
+        localized(
+            en: "Opens GitHub Releases in your browser (DockLatch makes zero network calls)",
+            tr: "Tarayıcınızda GitHub Releases sayfasını açar (DockLatch sıfır ağ çağrısı yapar)",
+            zh: "在浏览器中打开 GitHub Releases（DockLatch 不进行任何网络请求）"
         )
     }
 

@@ -52,7 +52,14 @@ See [SECURITY.md](SECURITY.md) for the full security design and vulnerability re
 - **Accessibility / Device Control & Data Access Permission**
 - **macOS "Displays have separate Spaces"** enabled (*System Settings → Desktop & Dock → Mission Control*)
 
-> **macOS 27 Note:** In macOS 27, Apple lists Accessibility permissions under **System Settings → Privacy & Security → Device Control and Data Access**. Grant standard permission for **DockLatch** itself rather than scoping it to a single target app (like `Dock.app`), as macOS blocks `CGEventTap` under per-app overrides.
+> [!IMPORTANT]
+> **macOS 27+ Permission Guide (*Device Control and Data Access* / *System & App Protection Override*):**
+>
+> On macOS 27+, Apple displays a broad **System & App Protection Override** prompt listing 5 system/data categories (including photos, files, and apps) with an **"Allow System & App Protection Override"** button at the bottom left.
+>
+> - **What you must allow:** You need to allow **all five items** and click **"Allow System & App Protection Override"** for **DockLatch** itself. Scoping permission *only* to `/System/Library/CoreServices/Dock.app` does **not** work because macOS blocks global pointer `CGEventTap` access under per-app overrides.
+> - **Why Apple asks for this:** macOS does not provide a narrower OS permission for pointer-only `CGEventTap` or a native "Lock Dock to Display" setting, so Apple bundles it into this broad override dialog.
+> - **What DockLatch actually accesses:** **Nothing outside the Dock and mouse edges.** DockLatch contains zero networking code, zero keylogging (`EdgeGuardTap.swift` subscribes only to pointer movement), and never reads your photos, files, clipboard, or other apps. See [SECURITY.md](SECURITY.md) to verify.
 
 ---
 

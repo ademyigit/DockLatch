@@ -360,11 +360,31 @@ struct MenuBarPopoverView: View {
     }
 
     private var footerSection: some View {
-        HStack {
-            Text("v1.1.1")
+        HStack(spacing: 6) {
+            Text(controller.appVersionLabel)
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
+
+            Text("·")
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+
+            Button {
+                controller.openReleasesPage()
+            } label: {
+                HStack(spacing: 2) {
+                    Text(strings.checkForUpdatesButton)
+                    Image(systemName: "arrow.up.right")
+                        .font(.system(size: 8, weight: .semibold))
+                }
+            }
+            .buttonStyle(.plain)
+            .font(.caption2.weight(.medium))
+            .foregroundStyle(.secondary)
+            .help(strings.checkForUpdatesTooltip)
+
             Spacer()
+
             Button(strings.quitButton) {
                 controller.quitApp()
             }
