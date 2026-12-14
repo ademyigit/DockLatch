@@ -55,11 +55,12 @@ See [SECURITY.md](SECURITY.md) for the full security design and vulnerability re
 > [!IMPORTANT]
 > **macOS 27+ Permission Guide (*Device Control and Data Access* / *System & App Protection Override*):**
 >
-> On macOS 27+, Apple displays a broad **System & App Protection Override** prompt listing 5 system/data categories (including photos, files, and apps) with an **"Allow System & App Protection Override"** button at the bottom left.
+> On macOS 27+, Apple displays a broad warning dialog titled **"Your Mac will not be able to protect your data from 'DockLatch'"** listing 5 system/data categories with separate **`OK`** buttons and an **"Allow System & App Protection Override"** button at the bottom left.
 >
-> - **What you must allow:** You need to allow **all five items** and click **"Allow System & App Protection Override"** for **DockLatch** itself. Scoping permission *only* to `/System/Library/CoreServices/Dock.app` does **not** work because macOS blocks global pointer `CGEventTap` access under per-app overrides.
+> - **What you must allow:** Click **`OK`** on **all five items** and then click **"Allow System & App Protection Override"** for **DockLatch** itself. Scoping permission *only* to `/System/Library/CoreServices/Dock.app` does **not** work because macOS blocks global pointer `CGEventTap` access under per-app overrides.
 > - **Why Apple asks for this:** macOS does not provide a narrower OS permission for pointer-only `CGEventTap` or a native "Lock Dock to Display" setting, so Apple bundles it into this broad override dialog.
 > - **What DockLatch actually accesses:** **Nothing outside the Dock and mouse edges.** DockLatch contains zero networking code, zero keylogging (`EdgeGuardTap.swift` subscribes only to pointer movement), and never reads your photos, files, clipboard, or other apps. See [SECURITY.md](SECURITY.md) to verify.
+> - **When updating DockLatch:** Because pre-built open-source releases are ad-hoc signed (without a paid Apple Developer ID), macOS invalidates the previous TCC permission entry when you replace `DockLatch.app` with a newer version. After updating, remove the old DockLatch entry in System Settings and re-grant permission once.
 
 ---
 
