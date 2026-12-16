@@ -48,7 +48,7 @@ See [SECURITY.md](SECURITY.md) for the full security design and vulnerability re
 
 ## Requirements
 
-- **macOS 14.0+** (verified on **macOS 27.0.1** Apple Silicon / Swift 6.4)
+- **macOS 14.0+** — Universal Binary (**Apple Silicon & Intel**, verified on macOS 27.x / Swift 6.4)
 - **Accessibility / Device Control & Data Access Permission**
 - **macOS "Displays have separate Spaces"** enabled (*System Settings → Desktop & Dock → Mission Control*)
 
@@ -110,8 +110,11 @@ swift test
 # Or with Command Line Tools only (no Xcode required)
 swift test --disable-xctest -Xswiftc -plugin-path -Xswiftc /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing
 
-# 3. Build the standalone app bundle -> dist/DockLatch.app
+# 3. Build the standalone Universal (.app for Apple Silicon + Intel) -> dist/DockLatch.app
 ./scripts/build-app.sh
+
+# (Or fast single-architecture build for local testing)
+./scripts/build-app.sh --native
 
 # 4. Launch directly from dist/
 open dist/DockLatch.app

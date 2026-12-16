@@ -303,7 +303,7 @@ final class DockLatchController {
     }
 
     var appVersionLabel: String {
-        let shortVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.1.2"
+        let shortVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.2.0"
         return "v\(shortVersion)"
     }
 

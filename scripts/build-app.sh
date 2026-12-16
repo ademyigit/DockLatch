@@ -4,18 +4,25 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 APP_NAME="DockLatch"
 BUNDLE_ID="${BUNDLE_ID:-io.github.docklatch}"
-APP_VERSION="${APP_VERSION:-1.1.2}"
+APP_VERSION="${APP_VERSION:-1.2.0}"
 SIGN_IDENTITY="${SIGN_IDENTITY:--}"
 INSTALL_TO_APPLICATIONS=false
+BUILD_UNIVERSAL=true
 
 for arg in "$@"; do
     case "$arg" in
         --install)
             INSTALL_TO_APPLICATIONS=true
             ;;
+        --native)
+            BUILD_UNIVERSAL=false
+            ;;
+        --universal)
+            BUILD_UNIVERSAL=true
+            ;;
         *)
             echo "Unknown argument: $arg" >&2
-            echo "Usage: $0 [--install]" >&2
+            echo "Usage: $0 [--universal|--native] [--install]" >&2
             exit 1
             ;;
     esac
@@ -33,19 +40,48 @@ fi
 
 cd "$ROOT_DIR"
 
-echo "==> Building release binary with SwiftPM..."
-# shellcheck disable=SC2086
-swift build -c release ${SWIFT_BUILD_FLAGS:-}
-
-# shellcheck disable=SC2086
-BIN_PATH="$(swift build -c release ${SWIFT_BUILD_FLAGS:-} --show-bin-path)/$APP_NAME"
 BUNDLE_DIR="$ROOT_DIR/dist/$APP_NAME.app"
-
 rm -rf "$BUNDLE_DIR"
 mkdir -p "$BUNDLE_DIR/Contents/MacOS" "$BUNDLE_DIR/Contents/Resources"
 
-echo "==> Copying executable..."
-cp "$BIN_PATH" "$BUNDLE_DIR/Contents/MacOS/$APP_NAME"
+if [ "$BUILD_UNIVERSAL" = true ]; then
+    TMP_ARCH_DIR="$(mktemp -d)"
+    trap 'rm -rf "$TMP_ARCH_DIR"' EXIT
+
+    echo "==> Building arm64 release slice..."
+    # shellcheck disable=SC2086
+    swift build -c release --arch arm64 ${SWIFT_BUILD_FLAGS:-}
+    # shellcheck disable=SC2086
+    ARM64_BIN="$(swift build -c release --arch arm64 ${SWIFT_BUILD_FLAGS:-} --show-bin-path)/$APP_NAME"
+    cp "$ARM64_BIN" "$TMP_ARCH_DIR/$APP_NAME-arm64"
+
+    echo "==> Building x86_64 release slice..."
+    # shellcheck disable=SC2086
+    swift build -c release --arch x86_64 ${SWIFT_BUILD_FLAGS:-}
+    # shellcheck disable=SC2086
+    X86_64_BIN="$(swift build -c release --arch x86_64 ${SWIFT_BUILD_FLAGS:-} --show-bin-path)/$APP_NAME"
+    cp "$X86_64_BIN" "$TMP_ARCH_DIR/$APP_NAME-x86_64"
+
+    echo "==> Creating Universal Binary (arm64 + x86_64)..."
+    lipo -create \
+        "$TMP_ARCH_DIR/$APP_NAME-arm64" \
+        "$TMP_ARCH_DIR/$APP_NAME-x86_64" \
+        -output "$BUNDLE_DIR/Contents/MacOS/$APP_NAME"
+
+    ARCHS="$(lipo -archs "$BUNDLE_DIR/Contents/MacOS/$APP_NAME")"
+    echo "==> Verified architectures: $ARCHS"
+    if [[ "$ARCHS" != *"arm64"* || "$ARCHS" != *"x86_64"* ]]; then
+        echo "Expected universal binary containing arm64 and x86_64, got: $ARCHS" >&2
+        exit 1
+    fi
+else
+    echo "==> Building native release binary with SwiftPM..."
+    # shellcheck disable=SC2086
+    swift build -c release ${SWIFT_BUILD_FLAGS:-}
+    # shellcheck disable=SC2086
+    BIN_PATH="$(swift build -c release ${SWIFT_BUILD_FLAGS:-} --show-bin-path)/$APP_NAME"
+    cp "$BIN_PATH" "$BUNDLE_DIR/Contents/MacOS/$APP_NAME"
+fi
 
 echo "==> Generating AppIcon.icns..."
 if [ -f "$ROOT_DIR/Assets/AppIcon.png" ]; then
@@ -79,7 +115,7 @@ cat > "$BUNDLE_DIR/Contents/Info.plist" <<EOF
     <key>CFBundleShortVersionString</key>
     <string>$APP_VERSION</string>
     <key>CFBundleVersion</key>
-    <string>4</string>
+    <string>5</string>
     <key>LSMinimumSystemVersion</key>
     <string>14.0</string>
     <key>LSUIElement</key>

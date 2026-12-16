@@ -23,8 +23,10 @@ jobs:
       - name: Run unit tests
         run: swift test --enable-code-coverage
 
-      - name: Build release app bundle
-        run: ./scripts/build-app.sh
+      - name: Build universal release app bundle
+        run: ./scripts/build-app.sh --universal
 
-      - name: Verify app bundle code signature
-        run: codesign --verify --deep --strict dist/DockLatch.app
+      - name: Verify universal binary and code signature
+        run: |
+          lipo -info dist/DockLatch.app/Contents/MacOS/DockLatch
+          codesign --verify --deep --strict dist/DockLatch.app

@@ -19,12 +19,13 @@ jobs:
       - name: Run unit tests
         run: swift test
 
-      - name: Build release app bundle
+      - name: Build universal release app bundle
         env:
           APP_VERSION: ${{ github.ref_name }}
         run: |
           CLEAN_VERSION="${APP_VERSION#v}"
-          APP_VERSION="$CLEAN_VERSION" ./scripts/build-app.sh
+          APP_VERSION="$CLEAN_VERSION" ./scripts/build-app.sh --universal
+          lipo -info dist/DockLatch.app/Contents/MacOS/DockLatch
 
       - name: Package zip archive and SHA-256 checksum
         run: |
