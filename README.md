@@ -70,8 +70,10 @@ See [SECURITY.md](SECURITY.md) for the full security design and vulnerability re
 
 ```bash
 brew tap ademyigit/tap
-brew install --cask --no-quarantine docklatch
+brew install --cask docklatch
 ```
+
+> **Note:** On newer Homebrew versions, if prompted about trusting a third-party tap, run `brew trust ademyigit/tap` once before installing. If macOS Gatekeeper warns on first launch, run `xattr -cr /Applications/DockLatch.app` once (or click **Open Anyway** in *System Settings → Privacy & Security*).
 
 To update later:
 ```bash
