@@ -29,7 +29,7 @@
 - **Per-Setup Monitor Profiles:** Automatically remembers your preferred locked monitor per multi-monitor arrangement (e.g., Home 2-monitor setup vs Office 3-monitor setup) using CoreGraphics UUID fingerprinting.
 - **Customizable Temporary Bypass Key:** Hold your preferred modifier key (`⌥ Option`, `⌃ Control`, `⇧ Shift`, `⌘ Command`, or `Off`) to intentionally pull the Dock to another display anytime.
 - **Zero-Keylogging Global Hotkey (`⌃⌥L`):** Toggle the Dock lock on/off from anywhere using Carbon `RegisterEventHotKey` without observing arbitrary keystrokes.
-- **Multilingual UI (EN / TR / 简体中文):** Follows your macOS language automatically, or switch between **English**, **Turkish**, and **Simplified Chinese** anytime.
+- **Multilingual UI (EN / TR / 简体中文 / Français):** Follows your macOS language automatically, or switch between **English**, **Turkish**, **Simplified Chinese**, and **French** anytime.
 - **All Dock Orientations:** Supports Bottom, Left, and Right Dock positions.
 - **No Xcode Required:** Pure Swift Package Manager project with a one-command `.app` bundle builder.
 
@@ -66,7 +66,19 @@ See [SECURITY.md](SECURITY.md) for the full security design and vulnerability re
 
 ## Installation
 
-### Download Pre-Built App (Recommended)
+### Option A — Install via Homebrew (Recommended)
+
+```bash
+brew tap ademyigit/tap
+brew install --cask --no-quarantine docklatch
+```
+
+To update later:
+```bash
+brew upgrade --cask docklatch
+```
+
+### Option B — Download Pre-Built App
 
 1. Download the latest `DockLatch-v*.zip` from [**GitHub Releases**](https://github.com/ademyigit/DockLatch/releases/latest).
 2. Unzip and move **`DockLatch.app`** into your **`/Applications`** folder.
@@ -144,7 +156,7 @@ DockLatch/
 │   │   ├── Geometry/                 # Exposed-edge subtraction & relocation point math
 │   │   └── Engine/                   # Allocation-free EdgeGuardEngine decision logic
 │   └── DockLatchApp/                 # macOS MenuBarExtra SwiftUI app
-│       ├── Localization/             # Built-in EN / TR / 简体中文 localization
+│       ├── Localization/             # Built-in EN / TR / 简体中文 / Français localization
 │       ├── Services/                 # CGEventTap, AXObserver, DockRelocator, GlobalHotKey, SMAppService
 │       └── UI/                       # Interactive display arrangement map & popover
 ├── Tests/DockLatchCoreTests/         # Swift Testing suite for geometry, clamping & profiles
